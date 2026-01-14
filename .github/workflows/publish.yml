@@ -12,14 +12,19 @@ jobs:
       packages: write
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Show context
+        run: |
+          echo "repo=${GITHUB_REPOSITORY}"
+          echo "owner=${GITHUB_REPOSITORY_OWNER}"
+          echo "actor=${GITHUB_ACTOR}"
+          echo "tag=${{ github.event.release.tag_name }}"
 
       - name: Grant execute permission for Gradle
         run: chmod +x ./gradlew
@@ -27,8 +32,5 @@ jobs:
       - name: Publish
         env:
           GITHUB_TOKEN: ${{ secrets.NEWS_CONTRACTS_TOKEN }}
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
         run: |
-          ./gradlew :contracts-events:publish \
-            -Pversion=${{ github.event.release.tag_name }}
+          ./gradlew :contracts-events:publish -Pversion=${{ github.event.release.tag_name }} --info
