@@ -4,7 +4,6 @@ plugins {
 }
 
 group = 'com.newsplatform'
-version = '1.0.0'
 
 java {
     toolchain {
@@ -45,7 +44,7 @@ publishing {
             url = uri("https://maven.pkg.github.com/${repo}")
             credentials {
                 username = (project.findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR"))?.toString()
-                password = (project.findProperty("gpr.key") ?: System.getenv("NEWS_CONTRACTS_TOKEN"))?.toString()
+                password = (project.findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN"))?.toString()
             }
         }
     }
