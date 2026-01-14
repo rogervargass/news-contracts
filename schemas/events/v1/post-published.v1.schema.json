@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://newsplatform/schemas/events/v1/post-published.v1.schema.json",
+  "title": "PostPublishedV1",
+  "allOf": [
+    { "$ref": "./envelope.schema.json" },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eventType": { "const": "PostPublished" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["postId", "slug", "editorId", "publishedAt"],
+          "properties": {
+            "postId": { "type": "string", "minLength": 1 },
+            "slug": { "type": "string", "minLength": 1 },
+            "editorId": { "type": "string", "minLength": 1 },
+            "publishedAt": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    }
+  ]
+}

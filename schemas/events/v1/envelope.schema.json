@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://newsplatform/schemas/events/v1/envelope.schema.json",
+  "title": "EventEnvelopeV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventType", "metadata", "actor", "data"],
+  "properties": {
+    "eventType": {
+      "type": "string",
+      "enum": ["PostCreated", "PostPublished", "UserRoleChanged"]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventId", "eventVersion", "occurredAt", "producer", "correlationId"],
+      "properties": {
+        "eventId": { "type": "string", "minLength": 1 },
+        "eventVersion": { "type": "integer", "minimum": 1 },
+        "occurredAt": { "type": "string", "format": "date-time" },
+        "producer": { "type": "string", "minLength": 1 },
+        "correlationId": { "type": "string", "minLength": 1 },
+        "traceId": { "type": "string" },
+        "spanId": { "type": "string" }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actorId", "actorRole"],
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1 },
+        "actorRole": { "type": "string", "enum": ["ADMIN", "EDITOR", "AUTHOR", "READER"] }
+      }
+    },
+    "data": { "type": "object" }
+  }
+}

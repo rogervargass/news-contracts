@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+    id "maven-publish"
+}
+
+group = 'com.newsplatform'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        gpr(MavenPublication) {
+            from(components.java)
+            groupId = project.findProperty("group") ?: "com.newsplatform"
+            artifactId = "contracts-events"
+            version = project.findProperty("version") ?: "0.0.0-local"
+        }
+    }
+
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/rogervargass/news-contracts")
+            credentials {
+                username = (project.findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR"))?.toString()
+                password = (project.findProperty("gpr.key") ?: System.getenv("NEWS_CONTRACTS_TOKEN"))?.toString()
+            }
+        }
+    }
+}

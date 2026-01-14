@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://newsplatform/schemas/events/v1/user-role-changed.v1.schema.json",
+  "title": "UserRoleChangedV1",
+  "allOf": [
+    { "$ref": "./envelope.schema.json" },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eventType": { "const": "UserRoleChanged" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["userId", "oldRole", "newRole"],
+          "properties": {
+            "userId": { "type": "string", "minLength": 1 },
+            "oldRole": { "type": "string", "minLength": 1 },
+            "newRole": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  ]
+}
